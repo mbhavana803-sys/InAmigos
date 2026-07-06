@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation | Uniting Minds for Change</title>
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #3305753f;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #ffffff;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Container for image.png in header */
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 65px; /* Size adjusted to keep the logo text and motto perfectly readable */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2E7D32; /* Soft branding green matching the logo base */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200') no-repeat center center/cover;
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: #2E7D32;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #1B5E20;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section {
+            margin-bottom: 70px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #222;
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #2E7D32;
+            display: block;
+            margin: 10px auto 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: #555;
+        }
+
+        /* Projects Section Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 22px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: #222;
+            font-size: 20px;
+        }
+
+        .tag {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Call To Action Banner */
+        .cta-banner {
+            background-color: #E8F5E9;
+            padding: 45px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .cta-banner h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #1B5E20;
+        }
+
+        .cta-banner p {
+            margin-bottom: 25px;
+            color: #444;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1A1A1A;
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 28px;"></span>
+            <span style="font-weight: 700; font-size: 20px; color: #2E7D32; letter-spacing: 0.5px;">InAmigos</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#join">Get Involved</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <h1>Empowering Communities, Inspiring Change</h1>
+        <p>Join hands with #InAmigos as we strive to create a sustainable and impactful future for generations to come.</p>
+        <a href="#join" class="btn">Join Our Mission</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>Who We Are</h2>
+            <div class="about-content">
+                <p><strong>InAmigos Foundation</strong> is a youth-led social impact organization dedicated to driving meaningful community development. Our mission centers around building self-reliant structural systems by addressing vital educational and resource gaps. Driven by passionate content writers, creators, and field volunteers, we design targeted campaigns that support marginalized groups across society.</p>
+            </div>
+        </section>
+
+        <!-- Projects & Social Impact Section -->
+        <section id="projects">
+            <h2>Our Ongoing Initiatives</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1: Bachpan Shala -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=600" alt="Project Bachpan Shala">
+                    <div class="project-info">
+                        <span class="tag">#ProjectBachpanShala</span>
+                        <h3>Project Bachpan Shala📚</h3>
+                        <p><strong>Impact:</strong>Every child deserves more than survival-they deserve basic necessities,education,care,opportunities,and the freedom to dream bigger.A strong future begins when children recieve the right support from the very beginning .</p>
+                    </div>
+                </div>
+
+                <!-- Project 2: Clean Water -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600" alt="Environmental Campaign">
+                    <div class="project-info">
+                        <span class="tag">#InAmigosGreen</span>
+                        <h3>ProjectPrakriti🌱🌱</h3>
+                        <p><strong>Impact:</strong>InAmigos As the summer grows hotter,we are reminded that true comfort and life exist under the shade of trees.They give us oxygen,protect us from extreme heat,and keep our environment alive and balanced🌱🌳🌻 .</p>
+                    </div>
+                </div>
+
+                <!-- Project 3: Healthcare/Nutrition -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600" alt="Welfare Campaign">
+                    <div class="project-info">
+                        <span class="tag">#InAmigosCare</span>
+                        <h3>Community Support & Care</h3>
+                        <p><strong>Impact:</strong> Managing targeted nutrition programs, clothing collection drives, and resource distribution networks to aid families experiencing deep economic hardships.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600"alt="Women empoverment ">
+                    <div class="project-info">
+                        <span class="tag">#ProjectUdaan-Women Empowerement</span>
+                        <h3>Women Empowerment</h3>
+                        <p><strong>Impact:</strong> A dream does not fade because a woman lacks potential.It fades when opportunity is out of reach.Project Udaan exists to ensure that no woman's aspirations remain    confined by circumstances,but are given the support and freedom to take fight💪💪.</p>
+                    </div>
+                </div>
+
+                 <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=600"alt="Project Jeev - Animal Welfare">
+                    <div class="project-info">
+                        <span class="tag">#Project JEEV</span>
+                        <h3>Animal Welfare</h3>
+                        <p><strong>Impact:</strong> Everyday,abandoned dogs ,injured birds,starving cats and helpless animals silently struggle to survive in conditions they never choose.They cannot ask for help.They cannot explain their pain.Yet they continue waiting for food,safety,shelter or simply a little kindness🐕🐥.Project JEEV by InAmigos Foundation is built on one powerful belief:every life matters,even the ones without a voice</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?q=80&w=600" alt="Project Seva - Food and Clothing Drive">
+                    <div class="project-info">
+                        <span class="tag">#Project Seva</span>
+                        <h3>Basic need for Better Life</h3>
+                        <p><strong>Impact:</strong>In a world where many people struggle to meet their basic needs,acts of kindness and compassion can make a meaningful difference.Through Project SEWA,InAmigos Foundation is working to support underprivileged communities by providing food and clothing to those in need.</p>
+                    </div>
+                </div>
+                
+
+                
+
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="join">
+            <h2>Make An Impact Today</h2>
+            <div class="cta-banner">
+                <h3>Be the Voice of Change</h3>
+                <p>Join us in our mission to create a more equitable and inclusive world.Together,we can transform lives,inspire change,and build a brighter future</p>
+                <a href="https://inamigosfoundation.org.in" class="btn">Become a Volunteer</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation. All Rights Reserved.</p>
+        <p>Spread awareness using <strong>#InAmigos</strong> on your social channels</p>
+    </footer>
+
+</body>
+</html>
